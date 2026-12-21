@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 北海道滑雪 10 天 9 夜之旅</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Budget Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        ice: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc7fb',
+                            400: '#38aaf6',
+                            500: '#0e8de4',
+                            600: '#026fc2',
+                            700: '#03599d',
+                            800: '#074b82',
+                            900: '#0c3f6c',
+                            950: '#082847',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 45%, #e6f2ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Snowfall Canvas */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(186, 224, 253, 0.6);
+        }
+
+        /* Custom Scrollbar for Day Tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Fade in animation */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Checkbox strike-through transition */
+        .checklist-item input:checked + .check-box {
+            background-color: #0e8de4;
+            border-color: #0e8de4;
+        }
+        .checklist-item input:checked + .check-box svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .checklist-item input:checked ~ .check-label {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased relative">
+
+    <!-- Snowfall Canvas Background -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 glass-card border-b border-ice-200/70 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2 text-ice-900 font-bold text-lg tracking-tight">
+                <svg class="w-6 h-6 text-ice-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0-20l-2 2m2-2l2 2m-2 18l-2-2m2 2l2-2M2 12h20M2 12l2-2m-2 2l2 2m18-2l-2-2m2 2l-2 2M4.93 4.93l14.14 14.14m0-14.14L4.93 19.07"/>
+                </svg>
+                <span>北海道 2027</span>
+            </a>
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#itinerary" class="hover:text-ice-600 transition-colors">每日行程</a>
+                <a href="#budget" class="hover:text-ice-600 transition-colors">預算總覽</a>
+                <a href="#checklist" class="hover:text-ice-600 transition-colors">滑雪裝備清單</a>
+            </nav>
+            <a href="#budget" class="sm:hidden text-xs font-semibold bg-ice-100 text-ice-700 px-3 py-1.5 rounded-full">
+                預算總覽
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+        <!-- Decorative Background Blurs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-ice-200/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -left-20 w-72 h-72 bg-sky-100/70 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-ice-200 shadow-sm text-ice-700 text-sm font-medium mb-6">
+                <svg class="w-4 h-4 text-ice-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>2027 年 2 月 14 日（日）— 2 月 23 日（二）</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-ice-950 tracking-tight leading-tight mb-5">
+                2027 北海道滑雪<br class="sm:hidden"> <span class="bg-gradient-to-r from-ice-600 to-sky-500 bg-clip-text text-transparent">10 天 9 夜之旅</span>
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                3 人冬日自由行・從新手友善的絕美海景滑雪場，到震撼的道東流冰破冰船與小樽、札幌經典浪漫夜景。
+            </p>
+
+            <!-- Highlight Tags -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12">
+                <span class="px-3.5 py-1.5 rounded-full bg-ice-600 text-white text-xs sm:text-sm font-medium shadow-sm">
+                    ⛷️ Snow Cruise Onze 雙板滑雪
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white text-ice-800 border border-ice-200 text-xs sm:text-sm font-medium shadow-sm">
+                    🚢 破冰船跟團
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white text-ice-800 border border-ice-200 text-xs sm:text-sm font-medium shadow-sm">
+                    🍜 札幌市區美食
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white text-ice-800 border border-ice-200 text-xs sm:text-sm font-medium shadow-sm">
+                    🌃 小樽浪漫夜景
+                </span>
+            </div>
+
+            <!-- Confirmed Booking Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-all duration-300 text-left border-t-4 border-t-ice-500">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ice-600 bg-ice-50 px-2.5 py-1 rounded-full">已確認</span>
+                        <svg class="w-6 h-6 text-ice-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-slate-500 mb-1">華航直飛來回（新千歲）</h3>
+                    <p class="text-2xl sm:text-3xl font-bold text-ice-950">NT$ 21,076 <span class="text-xs font-normal text-slate-500">/ 人</span></p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-all duration-300 text-left border-t-4 border-t-sky-400">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">已確認</span>
+                        <svg class="w-6 h-6 text-sky-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-slate-500 mb-1">兩天一夜破冰船跟團</h3>
+                    <p class="text-2xl sm:text-3xl font-bold text-ice-950">NT$ 10,120 <span class="text-xs font-normal text-slate-500">/ 人</span></p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg transition-all duration-300 text-left border-t-4 border-t-indigo-400">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">已確認</span>
+                        <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-slate-500 mb-1">札幌 8 晚住宿總計</h3>
+                    <p class="text-2xl sm:text-3xl font-bold text-ice-950">NT$ 13,655 <span class="text-xs font-normal text-slate-500">/ 人</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="itinerary" class="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-ice-600 font-semibold text-sm tracking-wider uppercase">Daily Schedule</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ice-950 mt-1">每日行程時間軸</h2>
+            <p class="text-slate-500 text-sm sm:text-base mt-2">點擊下方日期標籤快速切換單日行程，或檢視完整 10 天規劃</p>
+        </div>
+
+        <!-- Day Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 justify-start sm:justify-center">
+            <button onclick="filterDays('all')" id="tab-all" class="day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md">
+                全部 10 天
+            </button>
+            <!-- Individual day tabs injected by JS -->
+            <div id="day-tabs-container" class="flex items-center gap-2"></div>
+        </div>
+
+        <!-- Timeline Cards Container -->
+        <div id="itinerary-container" class="space-y-6"></div>
+    </section>
+
+    <!-- Budget Overview Section -->
+    <section id="budget" class="py-14 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-white/60 via-ice-50/80 to-white/60 border-y border-ice-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-ice-600 font-semibold text-sm tracking-wider uppercase">Budget Overview</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ice-950 mt-1">每人預算試算與總覽</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">已確認核心大項開銷共 <strong class="text-ice-700">NT$ 44,851</strong>，可切換教練與裝備方案即時試算</p>
+            </div>
+
+            <!-- Interactive Plan Toggle -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <div class="bg-white p-1.5 rounded-2xl border border-ice-200 shadow-sm inline-flex items-center gap-1">
+                    <span class="text-xs font-medium text-slate-500 px-2">滑雪教練：</span>
+                    <button id="btn-coach-2" onclick="setCoachDays(2)" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm">
+                        2 天教練
+                    </button>
+                    <button id="btn-coach-1" onclick="setCoachDays(1)" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50">
+                        1 天教練
+                    </button>
+                </div>
+
+                <div class="bg-white p-1.5 rounded-2xl border border-ice-200 shadow-sm inline-flex items-center gap-1">
+                    <span class="text-xs font-medium text-slate-500 px-2">雪衣雪褲：</span>
+                    <button id="btn-gear-buy" onclick="setGearMode('buy')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm">
+                        自購＋純租雪具
+                    </button>
+                    <button id="btn-gear-rent" onclick="setGearMode('rent')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50">
+                        3 天全套租借
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Chart Card -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 shadow-md">
+                    <div class="text-center mb-4">
+                        <p class="text-sm text-slate-500">預估每人總花費</p>
+                        <p id="total-budget-display" class="text-3xl sm:text-4xl font-bold text-ice-950 mt-1">NT$ 87,451</p>
+                        <p id="total-budget-range" class="text-xs text-slate-400 mt-1">含餐飲與交通浮動預估（±NT$ 3,500）</p>
+                    </div>
+                    <div class="relative w-full max-w-[300px] mx-auto aspect-square">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Breakdown Cards & Bars -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 shadow-md">
+                    <h3 class="text-lg font-bold text-ice-950 mb-5 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-ice-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        費用明細與佔比
+                    </h3>
+                    <div id="budget-breakdown-list" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist & Footer Section -->
+    <footer id="checklist" class="pt-14 pb-12 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-md mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-ice-950 flex items-center gap-2">
+                        🧳 滑雪必備配件檢核表
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">點擊項目即可打勾標記（進度會自動保留在瀏覽器中）</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="checklist-progress" class="text-xs font-semibold bg-ice-100 text-ice-700 px-3 py-1.5 rounded-full">已完成 0 / 8</span>
+                    <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-ice-600 underline transition-colors">全部重設</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="checklist-container">
+                <!-- Checklist items injected by JS -->
+            </div>
+        </div>
+
+        <div class="text-center border-t border-ice-200/70 pt-8 text-slate-500 text-sm">
+            <p class="font-semibold text-ice-900 text-base mb-1">2027 北海道滑雪自由行行程總覽</p>
+            <p class="text-xs text-slate-400">2027 年 2 月 14 日 — 2 月 23 日｜祝旅途平安愉快、滑雪順利！❄️</p>
+            <button
+                type="button"
+                id="copy-source-btn"
+                onclick="copyPageSource()"
+                class="mt-4 bg-transparent border-0 p-0 text-[10px] text-slate-300/60 opacity-30 hover:opacity-60 hover:text-slate-400 transition-opacity cursor-pointer select-none focus:outline-none"
+            >複製原始碼</button>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. Itinerary Data (Strictly from spreadsheet)
+        // ==========================================
+        const itineraryData = [
+            {
+                day: 1,
+                date: "2/14（日）",
+                title: "啟程飛往北海道・抵達新千歲",
+                hotel: "滑雪飯店 (小樽) or 札幌",
+                tag: "出發日",
+                tagColor: "bg-sky-100 text-sky-700",
+                events: [
+                    { time: "08:35~09:30", text: "飛機起飛" },
+                    { time: "10:00", text: "吃飛機餐" },
+                    { time: "13:20~14:05", text: "飛機降落（新千歲機場）" },
+                    { time: "15:00", text: "入境" },
+                    { time: "16:00", text: "移動到滑雪場 (約 2 小時)" },
+                    { time: "18:00", text: "飯店 Check-in & 活動" }
+                ]
+            },
+            {
+                day: 2,
+                date: "2/15（一）",
+                title: "Snow Cruise Onze 雙板滑雪 Day 1",
+                hotel: "滑雪飯店 (小樽) or 札幌",
+                tag: "滑雪日",
+                tagColor: "bg-ice-100 text-ice-700",
+                events: [
+                    { time: "08:00", text: "早餐" },
+                    { time: "10:00", text: "滑雪（Snow Cruise Onze，雙板 Ski）" },
+                    { time: "17:00", text: "飯店活動 or 夜滑" }
+                ]
+            },
+            {
+                day: 3,
+                date: "2/16（二）",
+                title: "Snow Cruise Onze 雙板滑雪 Day 2",
+                hotel: "滑雪飯店 (小樽) or 札幌",
+                tag: "滑雪日",
+                tagColor: "bg-ice-100 text-ice-700",
+                events: [
+                    { time: "08:00", text: "早餐" },
+                    { time: "10:00", text: "滑雪（Snow Cruise Onze，雙板 Ski）" },
+                    { time: "17:00", text: "飯店活動 or 夜滑" }
+                ]
+            },
+            {
+                day: 4,
+                date: "2/17（三）",
+                title: "Snow Cruise Onze 雙板滑雪 Day 3 → 札幌",
+                hotel: "札幌",
+                tag: "滑雪日",
+                tagColor: "bg-ice-100 text-ice-700",
+                events: [
+                    { time: "08:00", text: "退房、行李寄櫃台" },
+                    { time: "10:00", text: "滑雪（Snow Cruise Onze，雙板 Ski）" },
+                    { time: "17:00", text: "移動到札幌 (約 2 小時)" },
+                    { time: "19:00", text: "Check-in & 市區逛逛" }
+                ]
+            },
+            {
+                day: 5,
+                date: "2/18（四）",
+                title: "道東破冰船兩天一夜跟團",
+                hotel: "跟團（道東破冰船兩天一夜）",
+                tag: "破冰船",
+                tagColor: "bg-cyan-100 text-cyan-800",
+                events: [
+                    { time: "全天", text: "破冰船跟團行程" }
+                ]
+            },
+            {
+                day: 6,
+                date: "2/19（五）",
+                title: "破冰船跟團回程返回札幌",
+                hotel: "札幌",
+                tag: "破冰船",
+                tagColor: "bg-cyan-100 text-cyan-800",
+                events: [
+                    { time: "全天", text: "破冰船跟團回程返札幌" }
+                ]
+            },
+            {
+                day: 7,
+                date: "2/20（六）",
+                title: "小樽一日遊・天狗山浪漫夜景",
+                hotel: "札幌",
+                tag: "小樽漫遊",
+                tagColor: "bg-indigo-100 text-indigo-700",
+                events: [
+                    { time: "上午", text: "札幌 → 南小樽 (約 1 小時)" },
+                    { time: "11:00", text: "北菓樓、六花亭、柳月、哨子館、銀之鐘" },
+                    { time: "17:00", text: "JR 小樽站搭乘 9 號巴士" },
+                    { time: "18:00", text: "天狗山夜景（上山：09:00～20:48 / 下山：09:00～21:00）" },
+                    { time: "21:00", text: "南小樽 → 札幌 (約 1 小時)" },
+                    { time: "22:00", text: "市區逛逛" }
+                ]
+            },
+            {
+                day: 8,
+                date: "2/21（日）",
+                title: "北海道神宮・根室花丸・藻岩山夜景",
+                hotel: "札幌",
+                tag: "札幌觀光",
+                tagColor: "bg-blue-100 text-blue-700",
+                events: [
+                    { time: "08:00", text: "早餐" },
+                    { time: "09:00", text: "札幌站（地下鐵南北線）→ 大通站（地下鐵東西線）→ 円山公園站" },
+                    { time: "11:00", text: "北海道神宮" },
+                    { time: "12:00", text: "迴轉壽司（根室花丸）" },
+                    { time: "14:00", text: "北海道大學（逛街買東西）" },
+                    { time: "17:00", text: "晚餐" },
+                    { time: "18:00", text: "藻岩山夜景（11:00～22:00，最後上行 21:30）" },
+                    { time: "21:00", text: "市區逛逛" }
+                ]
+            },
+            {
+                day: 9,
+                date: "2/22（一）",
+                title: "白色戀人公園・成吉思汗烤肉・狸小路",
+                hotel: "札幌",
+                tag: "札幌觀光",
+                tagColor: "bg-blue-100 text-blue-700",
+                events: [
+                    { time: "08:00", text: "早餐" },
+                    { time: "09:00", text: "白色戀人公園（札幌站 → 宮之澤，地下鐵約 35 分鐘）" },
+                    { time: "12:00", text: "午餐" },
+                    { time: "14:00", text: "地下步行街 or 百貨公司採購 or 諏訪神社" },
+                    { time: "17:00", text: "成吉思汗烤肉" },
+                    { time: "19:00", text: "札幌電視塔（09:00～22:00）" },
+                    { time: "21:00", text: "狸小路商店街" }
+                ]
+            },
+            {
+                day: 10,
+                date: "2/23（二）",
+                title: "滿載而歸・搭機返台",
+                hotel: "返程",
+                tag: "返程日",
+                tagColor: "bg-slate-200 text-slate-700",
+                events: [
+                    { time: "08:00", text: "Check-out & 移動到機場" },
+                    { time: "14:20~15:20", text: "飛機起飛" },
+                    { time: "16:00", text: "吃飛機餐" },
+                    { time: "18:15~18:55", text: "飛機降落" },
+                    { time: "20:00", text: "入境" },
+                    { time: "21:00", text: "回家" }
+                ]
+            }
+        ];
+
+        // Render Day Tabs
+        const dayTabsContainer = document.getElementById('day-tabs-container');
+        itineraryData.forEach(item => {
+            const btn = document.createElement('button');
+            btn.id = `tab-day-${item.day}`;
+            btn.className = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 border border-ice-200 hover:bg-ice-50";
+            btn.textContent = `Day ${item.day}`;
+            btn.onclick = () => filterDays(item.day);
+            dayTabsContainer.appendChild(btn);
+        });
+
+        function renderItinerary(selectedDay) {
+            const container = document.getElementById('itinerary-container');
+            container.innerHTML = '';
+
+            const list = selectedDay === 'all'
+                ? itineraryData
+                : itineraryData.filter(d => d.day === selectedDay);
+
+            list.forEach((dayItem, idx) => {
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-3xl p-5 sm:p-7 shadow-sm hover:shadow-md transition-shadow animate-fade-up";
+                card.style.animationDelay = `${Math.min(idx * 40, 200)}ms`;
+
+                const eventsHtml = dayItem.events.map(ev => `
+                    <div class="relative pl-6 sm:pl-8 pb-4 last:pb-0 border-l-2 border-ice-200 ml-2">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-ice-500 shadow-sm"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                            <span class="text-xs sm:text-sm font-bold text-ice-700 bg-ice-50 px-2.5 py-0.5 rounded-md w-fit shrink-0">${ev.time}</span>
+                            <span class="text-slate-700 text-sm sm:text-base leading-relaxed">${ev.text}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-ice-100">
+                        <div class="flex items-center flex-wrap gap-2.5">
+                            <span class="bg-ice-600 text-white text-xs font-bold px-3 py-1 rounded-full">Day ${dayItem.day}</span>
+                            <span class="text-sm font-semibold text-ice-800">${dayItem.date}</span>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${dayItem.tagColor}">${dayItem.tag}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 bg-slate-50 border border-slate-200/70 px-3 py-1 rounded-full w-fit">
+                            <svg class="w-4 h-4 text-ice-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                            <span>住宿：${dayItem.hotel}</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-ice-950 mb-5">${dayItem.title}</h3>
+                    <div class="pt-1">
+                        ${eventsHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterDays(selected) {
+            document.querySelectorAll('.day-tab').forEach(btn => {
+                btn.className = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 border border-ice-200 hover:bg-ice-50";
+            });
+
+            const activeBtn = selected === 'all'
+                ? document.getElementById('tab-all')
+                : document.getElementById(`tab-day-${selected}`);
+            
+            if (activeBtn) {
+                activeBtn.className = "day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md";
+            }
+
+            renderItinerary(selected);
+        }
+
+        // Initial render
+        renderItinerary('all');
+
+        // ==========================================
+        // 2. Interactive Budget Chart & Breakdown
+        // ==========================================
+        let stateCoachDays = 2; // 2 or 1
+        let stateGearMode = 'buy'; // 'buy' or 'rent'
+        let budgetChartInstance = null;
+
+        function getBudgetItems() {
+            const coachCost = stateCoachDays === 2 ? 13333 : 6667;
+            const coachLabel = stateCoachDays === 2 ? "中文滑雪教練 (2天/3人分攤)" : "中文滑雪教練 (1天/3人分攤)";
+            const gearCost = stateGearMode === 'buy' ? 8600 : 8300;
+            const gearLabel = stateGearMode === 'buy' ? "雪具純租借 + 自購雪衣褲" : "Onze 3 天全套租借";
+
+            return [
+                { name: "華航直飛來回機票", value: 21076, status: "已確認", color: "#026fc2" },
+                { name: "餐飲與個人購物 (10天預估)", value: 18500, status: "預估", color: "#60a5fa" },
+                { name: "札幌 8 晚住宿", value: 13655, status: "已確認", color: "#0ea5e9" },
+                { name: coachLabel, value: coachCost, status: "預估", color: "#38bdf8" },
+                { name: "兩天一夜破冰船跟團", value: 10120, status: "已確認", color: "#03599d" },
+                { name: gearLabel, value: gearCost, status: "預估", color: "#818cf8" },
+                { name: "當地交通 (JR / 地下鐵)", value: 4200, status: "預估", color: "#93c5fd" },
+                { name: "Snow Cruise Onze 雪票 (3天)", value: 2850, status: "預估", color: "#cbd5e1" }
+            ];
+        }
+
+        function setCoachDays(days) {
+            stateCoachDays = days;
+            document.getElementById('btn-coach-2').className = days === 2
+                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+            document.getElementById('btn-coach-1').className = days === 1
+                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+            updateBudgetUI();
+        }
+
+        function setGearMode(mode) {
+            stateGearMode = mode;
+            document.getElementById('btn-gear-buy').className = mode === 'buy'
+                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+            document.getElementById('btn-gear-rent').className = mode === 'rent'
+                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+            updateBudgetUI();
+        }
+
+        function updateBudgetUI() {
+            const items = getBudgetItems();
+            const total = items.reduce((sum, i) => sum + i.value, 0);
+
+            document.getElementById('total-budget-display').textContent = `NT$ ${total.toLocaleString()}`;
+
+            // Render list bars
+            const listEl = document.getElementById('budget-breakdown-list');
+            listEl.innerHTML = items.map(item => {
+                const pct = ((item.value / total) * 100).toFixed(1);
+                const badgeClass = item.status === "已確認"
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : "bg-slate-100 text-slate-600 border border-slate-200";
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-sm mb-1.5 gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${item.color}"></span>
+                                <span class="font-medium text-slate-700 truncate">${item.name}</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${badgeClass}">${item.status}</span>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="font-bold text-ice-950">NT$ ${item.value.toLocaleString()}</span>
+                                <span class="text-xs text-slate-400 ml-1">${pct}%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-ice-100/70 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${item.color}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render/Update Doughnut Chart
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            if (budgetChartInstance) {
+                budgetChartInstance.data.labels = items.map(i => i.name);
+                budgetChartInstance.data.datasets[0].data = items.map(i => i.value);
+                budgetChartInstance.data.datasets[0].backgroundColor = items.map(i => i.color);
+                budgetChartInstance.update();
+            } else {
+                budgetChartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: items.map(i => i.name),
+                        datasets: [{
+                            data: items.map(i => i.value),
+                            backgroundColor: items.map(i => i.color),
+                            borderWidth: 2,
+                            borderColor: '#ffffff',
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        cutout: '62%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const val = context.raw || 0;
+                                        const p = ((val / total) * 100).toFixed(1);
+                                        return ` NT$ ${val.toLocaleString()} (${p}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        updateBudgetUI();
+
+        // ==========================================
+        // 3. Ski Gear Checklist (LocalStorage Saved)
+        // ==========================================
+        const checklistItems = [
+            { id: "gloves", label: "防水防風滑雪手套", note: "建議連指或附腕繩" },
+            { id: "goggles", label: "防霧滑雪鏡 (UV400)", note: "防雪盲與強風" },
+            { id: "socks", label: "滑雪專用長襪 (2雙)", note: "須過小腿肚" },
+            { id: "neck", label: "保暖脖圍 / 面罩", note: "勿戴長圍巾" },
+            { id: "base", label: "吸濕排汗發熱衣褲", note: "避免純棉材質" },
+            { id: "suit", label: "防水雪衣 + 雪褲", note: "自購或現場租借" },
+            { id: "pads", label: "防摔褲 / 護膝", note: "新手摔倒護臀膝" },
+            { id: "docs", label: "護照與保險文件", note: "建議加保海外醫療" }
+        ];
+
+        function loadChecklist() {
+            const saved = JSON.parse(localStorage.getItem('hokkaido_2027_checklist') || '{}');
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+
+            let doneCount = 0;
+            checklistItems.forEach(item => {
+                const isChecked = !!saved[item.id];
+                if (isChecked) doneCount++;
+
+                const labelEl = document.createElement('label');
+                labelEl.className = "checklist-item flex items-start gap-3 p-3.5 rounded-2xl bg-white/90 border border-ice-100 hover:border-ice-300 cursor-pointer transition-all select-none";
+                labelEl.innerHTML = `
+                    <input type="checkbox" class="sr-only" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}', this.checked)">
+                    <span class="check-box w-5 h-5 mt-0.5 rounded-md border-2 border-ice-300 flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-3.5 h-3.5 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </span>
+                    <span class="check-label flex flex-col">
+                        <span class="text-sm font-semibold text-slate-700">${item.label}</span>
+                        <span class="text-xs text-slate-400 mt-0.5">${item.note}</span>
+                    </span>
+                `;
+                container.appendChild(labelEl);
+            });
+
+            document.getElementById('checklist-progress').textContent = `已完成 ${doneCount} / ${checklistItems.length}`;
+        }
+
+        function toggleChecklistItem(id, checked) {
+            const saved = JSON.parse(localStorage.getItem('hokkaido_2027_checklist') || '{}');
+            saved[id] = checked;
+            localStorage.setItem('hokkaido_2027_checklist', JSON.stringify(saved));
+            loadChecklist();
+        }
+
+        function resetChecklist() {
+            localStorage.removeItem('hokkaido_2027_checklist');
+            loadChecklist();
+        }
+
+        loadChecklist();
+
+        // ==========================================
+        // 4. Subtle Snowfall Canvas Effect
+        // ==========================================
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, flakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function initFlakes() {
+            const count = Math.min(Math.floor(window.innerWidth / 25), 55);
+            flakes = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 1.2,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.55 + 0.25
+            }));
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (const f of flakes) {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(186, 224, 253, ${f.opacity})`;
+                ctx.fill();
+
+                f.y += f.speedY;
+                f.x += f.speedX;
+
+                if (f.y > height + 5) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width + 5) f.x = -5;
+                if (f.x < -5) f.x = width + 5;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initFlakes();
+        });
+
+        window.onload = function() {
+            resizeCanvas();
+            initFlakes();
+            drawSnow();
+        };
+
+        // ==========================================
+        // 5. Copy Full HTML Source (Subtle Footer Action)
+        // ==========================================
+        function copyPageSource() {
+            const btn = document.getElementById('copy-source-btn');
+            const sourceCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+            const showCopied = () => {
+                if (!btn) return;
+                btn.textContent = '已複製';
+                setTimeout(() => {
+                    btn.textContent = '複製原始碼';
+                }, 1500);
+            };
+
+            const fallbackCopy = () => {
+                const textarea = document.createElement('textarea');
+                textarea.value = sourceCode;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showCopied();
+                } catch (e) {
+                    // Silent fail to keep UI unobtrusive
+                }
+                document.body.removeChild(textarea);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(sourceCode).then(showCopied).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+    </script>
+</body>
+</html>

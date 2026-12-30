@@ -223,12 +223,12 @@
         </div>
 
         <!-- Day Filter Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 justify-start sm:justify-center">
+        <div class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap no-scrollbar pb-4 mb-6 justify-start sm:justify-center">
             <button onclick="filterDays('all')" id="tab-all" class="day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md">
                 全部 10 天
             </button>
             <!-- Individual day tabs injected by JS -->
-            <div id="day-tabs-container" class="flex items-center gap-2"></div>
+            <div id="day-tabs-container" class="contents"></div>
         </div>
 
         <!-- Timeline Cards Container -->
@@ -334,6 +334,7 @@
         const itineraryData = [
             {
                 day: 1,
+                shortLabel: "出發",
                 date: "2/14（日）",
                 title: "啟程飛往北海道・抵達新千歲",
                 hotel: "滑雪飯店 (小樽) or 札幌",
@@ -350,6 +351,7 @@
             },
             {
                 day: 2,
+                shortLabel: "滑雪1",
                 date: "2/15（一）",
                 title: "Snow Cruise Onze 雙板滑雪 Day 1",
                 hotel: "滑雪飯店 (小樽) or 札幌",
@@ -363,6 +365,7 @@
             },
             {
                 day: 3,
+                shortLabel: "滑雪2",
                 date: "2/16（二）",
                 title: "Snow Cruise Onze 雙板滑雪 Day 2",
                 hotel: "滑雪飯店 (小樽) or 札幌",
@@ -376,6 +379,7 @@
             },
             {
                 day: 4,
+                shortLabel: "滑雪3",
                 date: "2/17（三）",
                 title: "Snow Cruise Onze 雙板滑雪 Day 3 → 札幌",
                 hotel: "札幌",
@@ -390,6 +394,7 @@
             },
             {
                 day: 5,
+                shortLabel: "層雲峽",
                 date: "2/18（四）",
                 title: "紋別破冰船二日遊 Day 1（F 方案）・UPAS 雪上活動・旭山動物園・層雲峽冰瀑祭",
                 hotel: "層雲峽大雪飯店 或 層雲閣溫泉飯店（F 方案保證入住・一泊四食）",
@@ -411,6 +416,7 @@
             },
             {
                 day: 6,
+                shortLabel: "破冰船",
                 date: "2/19（五）",
                 title: "紋別破冰船二日遊 Day 2・GARINKO III 破冰船・男山酒造 → 札幌",
                 hotel: "札幌",
@@ -431,6 +437,7 @@
             },
             {
                 day: 7,
+                shortLabel: "小樽",
                 date: "2/20（六）",
                 title: "小樽一日遊・天狗山浪漫夜景",
                 hotel: "札幌",
@@ -447,6 +454,7 @@
             },
             {
                 day: 8,
+                shortLabel: "藻岩山",
                 date: "2/21（日）",
                 title: "北海道神宮・根室花丸・藻岩山夜景",
                 hotel: "札幌",
@@ -465,6 +473,7 @@
             },
             {
                 day: 9,
+                shortLabel: "白色戀人",
                 date: "2/22（一）",
                 title: "白色戀人公園・成吉思汗烤肉・狸小路",
                 hotel: "札幌",
@@ -482,6 +491,7 @@
             },
             {
                 day: 10,
+                shortLabel: "返台",
                 date: "2/23（二）",
                 title: "滿載而歸・搭機返台",
                 hotel: "返程",
@@ -504,7 +514,7 @@
             const btn = document.createElement('button');
             btn.id = `tab-day-${item.day}`;
             btn.className = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 border border-ice-200 hover:bg-ice-50";
-            btn.textContent = `Day ${item.day}`;
+            btn.innerHTML = `<span class="font-semibold">Day ${item.day}</span> <span class="text-xs opacity-80">${item.shortLabel}</span>`;
             btn.onclick = () => filterDays(item.day);
             dayTabsContainer.appendChild(btn);
         });

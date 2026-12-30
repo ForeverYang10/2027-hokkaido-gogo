@@ -514,7 +514,7 @@
             const btn = document.createElement('button');
             btn.id = `tab-day-${item.day}`;
             btn.className = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 border border-ice-200 hover:bg-ice-50";
-            btn.innerHTML = `<span class="font-semibold">Day ${item.day}</span> <span class="text-xs opacity-80">${item.shortLabel}</span>`;
+            btn.textContent = `Day ${item.day}・${item.shortLabel}`;
             btn.onclick = () => filterDays(item.day);
             dayTabsContainer.appendChild(btn);
         });

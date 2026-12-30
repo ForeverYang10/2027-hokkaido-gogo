@@ -372,7 +372,8 @@
                     { time: "08:45", text: "JR 札幌站搭函館本線至 JR 錢函站（約 25 分鐘）→ 轉乘雪場免費接駁巴士（約 10 分鐘，無需預約）" },
                     { time: "10:00", text: "滑雪（Snow Cruise Onze，雙板 Ski）" },
                     { time: "17:00", text: "夜滑（開放至 23:00）或搭接駁車＋JR 返回札幌市區晚餐・泡飯店大浴場" }
-                ]
+                ],
+                note: "教練最終報價：3 位雙板班 JPY 75,000 / 天（每人 JPY 25,000 / 天）；2 位單板班 JPY 70,000 / 天（每人 JPY 35,000 / 天）。兩班合計 JPY 145,000 / 天，兩天同價。"
             },
             {
                 day: 3,
@@ -627,8 +628,10 @@
         let budgetChartInstance = null;
 
         function getBudgetItems() {
-            const coachCost = stateCoachDays === 2 ? 13333 : 6667;
-            const coachLabel = stateCoachDays === 2 ? "中文滑雪教練 (2天/3人分攤)" : "中文滑雪教練 (1天/3人分攤)";
+            const coachCost = stateCoachDays === 2 ? 10250 : 5125;
+            const coachLabel = stateCoachDays === 2
+                ? "中文滑雪教練 (雙板3人班・2天 ¥50,000/人)"
+                : "中文滑雪教練 (雙板3人班・1天 ¥25,000/人)";
             const gearCost = stateGearMode === 'buy' ? 8600 : 8300;
             const gearLabel = stateGearMode === 'buy' ? "雪具純租借 + 自購雪衣褲" : "Onze 3 天全套租借";
 
@@ -636,7 +639,7 @@
                 { name: "華航直飛來回機票", value: 21076, status: "已確認", color: "#026fc2" },
                 { name: "餐飲與個人購物 (10天預估)", value: 18500, status: "預估", color: "#60a5fa" },
                 { name: "札幌 8 晚住宿", value: 13655, status: "已確認", color: "#0ea5e9" },
-                { name: coachLabel, value: coachCost, status: "預估", color: "#38bdf8" },
+                { name: coachLabel, value: coachCost, status: "已確認", color: "#38bdf8" },
                 { name: "紋別破冰船二日遊 (KKday F 方案)", value: 10120, status: "已確認", color: "#03599d" },
                 { name: gearLabel, value: gearCost, status: "預估", color: "#818cf8" },
                 { name: "當地交通 (JR / 地下鐵)", value: 4200, status: "預估", color: "#93c5fd" },

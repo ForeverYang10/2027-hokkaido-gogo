@@ -43,11 +43,16 @@
     <style>
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 4.5rem;
         }
         body {
             background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 45%, #e6f2ff 100%);
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+        button, a, label {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         /* Snowfall Canvas */
@@ -63,7 +68,7 @@
 
         /* Glassmorphism */
         .glass-card {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(186, 224, 253, 0.6);
@@ -115,10 +120,10 @@
 
     <!-- Sticky Navigation -->
     <header class="sticky top-0 z-40 glass-card border-b border-ice-200/70 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#top" class="flex items-center gap-2 text-ice-900 font-bold text-lg tracking-tight">
-                <svg class="w-6 h-6 text-ice-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0-20l-2 2m2-2l2 2m-2 18l-2-2m2 2l2-2M2 12h20M2 12l2-2m-2 2l2 2m18-2l-2-2m2 2l-2 2M4.93 4.93l14.14 14.14m0-14.14L4.93 19.07"/>
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <a href="#top" class="flex items-center gap-1.5 sm:gap-2 text-ice-900 font-bold text-base sm:text-lg tracking-tight shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-ice-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0-20l-2 2m2-2l2 2m-2 18l-2-2m2 2l2-2M2 12h20M2 12l-2-2m-2 2l2 2m18-2l-2-2m2 2l-2 2M4.93 4.93l14.14 14.14m0-14.14L4.93 19.07"/>
                 </svg>
                 <span>北海道 2027</span>
             </a>
@@ -127,21 +132,23 @@
                 <a href="#budget" class="hover:text-ice-600 transition-colors">預算總覽</a>
                 <a href="#checklist" class="hover:text-ice-600 transition-colors">滑雪裝備清單</a>
             </nav>
-            <a href="#budget" class="sm:hidden text-xs font-semibold bg-ice-100 text-ice-700 px-3 py-1.5 rounded-full">
-                預算總覽
-            </a>
+            <nav class="flex sm:hidden items-center gap-1 text-xs font-semibold">
+                <a href="#itinerary" class="px-2.5 py-1.5 rounded-full text-slate-600 hover:bg-ice-50 active:bg-ice-100 transition-colors">行程</a>
+                <a href="#budget" class="px-2.5 py-1.5 rounded-full text-slate-600 hover:bg-ice-50 active:bg-ice-100 transition-colors">預算</a>
+                <a href="#checklist" class="px-2.5 py-1.5 rounded-full bg-ice-100 text-ice-700 active:bg-ice-200 transition-colors">裝備</a>
+            </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="top" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <section id="top" class="relative pt-8 pb-12 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
         <!-- Decorative Background Blurs -->
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-ice-200/50 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute top-32 -left-20 w-72 h-72 bg-sky-100/70 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-ice-200 shadow-sm text-ice-700 text-sm font-medium mb-6">
-                <svg class="w-4 h-4 text-ice-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/90 border border-ice-200 shadow-sm text-ice-700 text-xs sm:text-sm font-medium mb-5 sm:mb-6">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-ice-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                 </svg>
                 <span>2027 年 2 月 14 日（日）— 2 月 23 日（二）</span>
@@ -227,74 +234,80 @@
     </section>
 
     <!-- Itinerary Section -->
-    <section id="itinerary" class="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center mb-10">
-            <span class="text-ice-600 font-semibold text-sm tracking-wider uppercase">Daily Schedule</span>
+    <section id="itinerary" class="py-10 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-6 sm:mb-10">
+            <span class="text-ice-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">Daily Schedule</span>
             <h2 class="text-2xl sm:text-3xl font-bold text-ice-950 mt-1">每日行程時間軸</h2>
-            <p class="text-slate-500 text-sm sm:text-base mt-2">點擊下方日期標籤快速切換單日行程，或檢視完整 10 天規劃</p>
+            <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">點擊或左右滑動下方日期標籤快速切換單日行程</p>
         </div>
 
-        <!-- Day Filter Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap no-scrollbar pb-4 mb-6 justify-start sm:justify-center">
-            <button onclick="filterDays('all')" id="tab-all" class="day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md">
-                全部 10 天
-            </button>
-            <!-- Individual day tabs injected by JS -->
-            <div id="day-tabs-container" class="contents"></div>
+        <!-- Day Filter Tabs (Sticky on mobile for effortless switching) -->
+        <div class="sticky top-14 sm:static z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-2.5 sm:py-0 mb-5 sm:mb-6 bg-ice-50/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-y sm:border-y-0 border-ice-200/70">
+            <div id="day-tabs-scroll" class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap no-scrollbar justify-start sm:justify-center">
+                <button onclick="filterDays('all')" id="tab-all" class="day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md">
+                    全部 10 天
+                </button>
+                <!-- Individual day tabs injected by JS -->
+                <div id="day-tabs-container" class="contents"></div>
+            </div>
         </div>
 
         <!-- Timeline Cards Container -->
-        <div id="itinerary-container" class="space-y-6"></div>
+        <div id="itinerary-container" class="space-y-4 sm:space-y-6"></div>
     </section>
 
     <!-- Budget Overview Section -->
-    <section id="budget" class="py-14 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-white/60 via-ice-50/80 to-white/60 border-y border-ice-100">
+    <section id="budget" class="py-12 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-white/60 via-ice-50/80 to-white/60 border-y border-ice-100">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="text-ice-600 font-semibold text-sm tracking-wider uppercase">Budget Overview</span>
+            <div class="text-center mb-8 sm:mb-10">
+                <span class="text-ice-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">Budget Overview</span>
                 <h2 class="text-2xl sm:text-3xl font-bold text-ice-950 mt-1">每人預算試算與總覽</h2>
-                <p class="text-slate-500 text-sm sm:text-base mt-2">已確認核心大項開銷共 <strong class="text-ice-700">NT$ 44,851</strong>，可切換教練與裝備方案即時試算</p>
+                <p class="text-slate-500 text-xs sm:text-base mt-2">已確認核心大項開銷共 <strong class="text-ice-700">NT$ 44,851</strong>，可切換教練與裝備方案即時試算</p>
             </div>
 
             <!-- Interactive Plan Toggle -->
-            <div class="flex flex-wrap justify-center gap-3 mb-10">
-                <div class="bg-white p-1.5 rounded-2xl border border-ice-200 shadow-sm inline-flex items-center gap-1">
-                    <span class="text-xs font-medium text-slate-500 px-2">滑雪教練：</span>
-                    <button id="btn-coach-2" onclick="setCoachDays(2)" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm">
-                        2 天教練
-                    </button>
-                    <button id="btn-coach-1" onclick="setCoachDays(1)" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50">
-                        1 天教練
-                    </button>
+            <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 mb-8 sm:mb-10">
+                <div class="w-full sm:w-auto bg-white p-2 sm:p-1.5 rounded-2xl border border-ice-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-1">
+                    <span class="text-xs font-medium text-slate-500 px-1.5 sm:px-2">滑雪教練：</span>
+                    <div class="grid grid-cols-2 sm:flex gap-1.5 sm:gap-1">
+                        <button id="btn-coach-2" onclick="setCoachDays(2)" class="px-3.5 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm">
+                            2 天教練
+                        </button>
+                        <button id="btn-coach-1" onclick="setCoachDays(1)" class="px-3.5 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50">
+                            1 天教練
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white p-1.5 rounded-2xl border border-ice-200 shadow-sm inline-flex items-center gap-1">
-                    <span class="text-xs font-medium text-slate-500 px-2">雪衣雪褲：</span>
-                    <button id="btn-gear-buy" onclick="setGearMode('buy')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm">
-                        自購＋純租雪具
-                    </button>
-                    <button id="btn-gear-rent" onclick="setGearMode('rent')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50">
-                        3 天全套租借
-                    </button>
+                <div class="w-full sm:w-auto bg-white p-2 sm:p-1.5 rounded-2xl border border-ice-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-1">
+                    <span class="text-xs font-medium text-slate-500 px-1.5 sm:px-2">雪衣雪褲：</span>
+                    <div class="grid grid-cols-2 sm:flex gap-1.5 sm:gap-1">
+                        <button id="btn-gear-buy" onclick="setGearMode('buy')" class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm">
+                            自購＋純租雪具
+                        </button>
+                        <button id="btn-gear-rent" onclick="setGearMode('rent')" class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50">
+                            3 天全套租借
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
                 <!-- Chart Card -->
-                <div class="lg:col-span-5 glass-card rounded-3xl p-6 shadow-md">
+                <div class="lg:col-span-5 glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-md">
                     <div class="text-center mb-4">
                         <p class="text-sm text-slate-500">預估每人總花費</p>
-                        <p id="total-budget-display" class="text-3xl sm:text-4xl font-bold text-ice-950 mt-1">NT$ 87,451</p>
+                        <p id="total-budget-display" class="text-3xl sm:text-4xl font-bold text-ice-950 mt-1">NT$ 89,251</p>
                         <p id="total-budget-range" class="text-xs text-slate-400 mt-1">含餐飲與交通浮動預估（±NT$ 3,500）</p>
                     </div>
-                    <div class="relative w-full max-w-[300px] mx-auto aspect-square">
+                    <div class="relative w-full max-w-[230px] sm:max-w-[300px] mx-auto aspect-square">
                         <canvas id="budgetChart"></canvas>
                     </div>
                 </div>
 
                 <!-- Breakdown Cards & Bars -->
-                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 shadow-md">
-                    <h3 class="text-lg font-bold text-ice-950 mb-5 flex items-center gap-2">
+                <div class="lg:col-span-7 glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-md">
+                    <h3 class="text-base sm:text-lg font-bold text-ice-950 mb-4 sm:mb-5 flex items-center gap-2">
                         <svg class="w-5 h-5 text-ice-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
@@ -307,22 +320,22 @@
     </section>
 
     <!-- Checklist & Footer Section -->
-    <footer id="checklist" class="pt-14 pb-12 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-md mb-10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <footer id="checklist" class="pt-12 pb-16 sm:pt-14 sm:pb-12 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-md mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 sm:mb-6">
                 <div>
-                    <h3 class="text-xl font-bold text-ice-950 flex items-center gap-2">
+                    <h3 class="text-lg sm:text-xl font-bold text-ice-950 flex items-center gap-2">
                         🧳 滑雪必備配件檢核表
                     </h3>
-                    <p class="text-sm text-slate-500 mt-1">點擊項目即可打勾標記（進度會自動保留在瀏覽器中）</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">點擊項目即可打勾標記（進度會自動保留在瀏覽器中）</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <span id="checklist-progress" class="text-xs font-semibold bg-ice-100 text-ice-700 px-3 py-1.5 rounded-full">已完成 0 / 8</span>
-                    <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-ice-600 underline transition-colors">全部重設</button>
+                    <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-ice-600 underline transition-colors py-1">全部重設</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="checklist-container">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" id="checklist-container">
                 <!-- Checklist items injected by JS -->
             </div>
         </div>
@@ -338,6 +351,19 @@
             >複製原始碼</button>
         </div>
     </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button
+        id="back-to-top"
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        aria-label="回到頂部"
+        class="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-40 w-11 h-11 rounded-full bg-ice-600/90 hover:bg-ice-700 text-white shadow-lg backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
+    >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
 
     <script>
         // ==========================================
@@ -610,21 +636,21 @@
 
             list.forEach((dayItem, idx) => {
                 const card = document.createElement('div');
-                card.className = "glass-card rounded-3xl p-5 sm:p-7 shadow-sm hover:shadow-md transition-shadow animate-fade-up";
+                card.className = "glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm hover:shadow-md transition-shadow animate-fade-up";
                 card.style.animationDelay = `${Math.min(idx * 40, 200)}ms`;
 
                 const eventsHtml = dayItem.events.map(ev => `
-                    <div class="relative pl-6 sm:pl-8 pb-4 last:pb-0 border-l-2 border-ice-200 ml-2">
+                    <div class="relative pl-5 sm:pl-8 pb-4 last:pb-0 border-l-2 border-ice-200 ml-1.5 sm:ml-2">
                         <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-ice-500 shadow-sm"></span>
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
                             <span class="text-xs sm:text-sm font-bold text-ice-700 bg-ice-50 px-2.5 py-0.5 rounded-md w-fit shrink-0">${ev.time}</span>
-                            <span class="text-slate-700 text-sm sm:text-base leading-relaxed">${linkifyPlaces(ev.text)}</span>
+                            <span class="text-slate-700 text-sm sm:text-base leading-relaxed break-words">${linkifyPlaces(ev.text)}</span>
                         </div>
                     </div>
                 `).join('');
 
                 const noteHtml = dayItem.note ? `
-                    <div class="mt-5 pt-4 border-t border-ice-100/80 flex items-start gap-2 text-xs sm:text-sm text-slate-500 leading-relaxed">
+                    <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-ice-100/80 flex items-start gap-2 text-xs sm:text-sm text-slate-500 leading-relaxed break-words">
                         <svg class="w-4 h-4 text-ice-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
@@ -633,8 +659,8 @@
                 ` : '';
 
                 const linkHtml = dayItem.link ? `
-                    <div class="${dayItem.note ? 'mt-3' : 'mt-5 pt-4 border-t border-ice-100/80'}">
-                        <a href="${dayItem.link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ice-600 hover:text-ice-800 bg-ice-50 hover:bg-ice-100 px-3.5 py-1.5 rounded-full transition-colors">
+                    <div class="${dayItem.note ? 'mt-3' : 'mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-ice-100/80'}">
+                        <a href="${dayItem.link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ice-600 hover:text-ice-800 bg-ice-50 hover:bg-ice-100 px-3.5 py-2 sm:py-1.5 rounded-full transition-colors">
                             <span>${dayItem.link.label}</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -644,20 +670,20 @@
                 ` : '';
 
                 card.innerHTML = `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-ice-100">
-                        <div class="flex items-center flex-wrap gap-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 sm:pb-4 mb-4 sm:mb-5 border-b border-ice-100">
+                        <div class="flex items-center flex-wrap gap-2">
                             <span class="bg-ice-600 text-white text-xs font-bold px-3 py-1 rounded-full">Day ${dayItem.day}</span>
                             <span class="text-sm font-semibold text-ice-800">${dayItem.date}</span>
                             <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${dayItem.tagColor}">${dayItem.tag}</span>
                         </div>
-                        <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 bg-slate-50 border border-slate-200/70 px-3 py-1 rounded-full w-fit">
-                            <svg class="w-4 h-4 text-ice-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <div class="flex items-start sm:items-center gap-1.5 text-xs sm:text-sm text-slate-500 bg-slate-50 border border-slate-200/70 px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-full w-full sm:w-fit leading-snug">
+                            <svg class="w-4 h-4 text-ice-500 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                             </svg>
-                            <span>住宿：${linkifyPlaces(dayItem.hotel)}</span>
+                            <span class="break-words">住宿：${linkifyPlaces(dayItem.hotel)}</span>
                         </div>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-bold text-ice-950 mb-5">${dayItem.title}</h3>
+                    <h3 class="text-base sm:text-xl font-bold text-ice-950 mb-4 sm:mb-5 leading-snug">${dayItem.title}</h3>
                     <div class="pt-1">
                         ${eventsHtml}
                     </div>
@@ -679,9 +705,15 @@
             
             if (activeBtn) {
                 activeBtn.className = "day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md";
+                activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
 
             renderItinerary(selected);
+
+            const itineraryEl = document.getElementById('itinerary');
+            if (itineraryEl && window.scrollY > itineraryEl.offsetTop - 40) {
+                window.scrollTo({ top: itineraryEl.offsetTop - 64, behavior: 'smooth' });
+            }
         }
 
         // Initial render
@@ -717,22 +749,22 @@
         function setCoachDays(days) {
             stateCoachDays = days;
             document.getElementById('btn-coach-2').className = days === 2
-                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
-                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+                ? "px-3.5 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3.5 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
             document.getElementById('btn-coach-1').className = days === 1
-                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
-                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+                ? "px-3.5 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3.5 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
             updateBudgetUI();
         }
 
         function setGearMode(mode) {
             stateGearMode = mode;
             document.getElementById('btn-gear-buy').className = mode === 'buy'
-                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
-                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+                ? "px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
             document.getElementById('btn-gear-rent').className = mode === 'rent'
-                ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
-                : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
+                ? "px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-ice-600 text-white shadow-sm"
+                : "px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-ice-50";
             updateBudgetUI();
         }
 
@@ -751,15 +783,15 @@
                     : "bg-slate-100 text-slate-600 border border-slate-200";
                 return `
                     <div>
-                        <div class="flex items-center justify-between text-sm mb-1.5 gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-sm mb-1.5 gap-1 sm:gap-2">
+                            <div class="flex items-center flex-wrap gap-1.5 sm:gap-2 min-w-0">
                                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${item.color}"></span>
-                                <span class="font-medium text-slate-700 truncate">${item.name}</span>
+                                <span class="font-medium text-slate-700 leading-snug">${item.name}</span>
                                 <span class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${badgeClass}">${item.status}</span>
                             </div>
-                            <div class="text-right shrink-0">
+                            <div class="flex items-baseline justify-between sm:justify-end pl-4 sm:pl-0 shrink-0">
                                 <span class="font-bold text-ice-950">NT$ ${item.value.toLocaleString()}</span>
-                                <span class="text-xs text-slate-400 ml-1">${pct}%</span>
+                                <span class="text-xs text-slate-400 ml-1.5">${pct}%</span>
                             </div>
                         </div>
                         <div class="w-full h-2 bg-ice-100/70 rounded-full overflow-hidden">
@@ -883,7 +915,8 @@
         }
 
         function initFlakes() {
-            const count = Math.min(Math.floor(window.innerWidth / 25), 55);
+            const maxFlakes = window.innerWidth < 640 ? 18 : 55;
+            const count = Math.min(Math.floor(window.innerWidth / 25), maxFlakes);
             flakes = Array.from({ length: count }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
@@ -921,10 +954,25 @@
         });
 
         window.onload = function() {
-            resizeCanvas();
-            initFlakes();
-            drawSnow();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                resizeCanvas();
+                initFlakes();
+                drawSnow();
+            }
         };
+
+        // Floating Back-to-Top Visibility
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (!backToTopBtn) return;
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+                backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }, { passive: true });
 
         // ==========================================
         // 5. Copy Full HTML Source (Subtle Footer Action)

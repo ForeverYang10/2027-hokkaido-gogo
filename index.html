@@ -215,9 +215,11 @@
                     <p class="text-2xl sm:text-3xl font-bold text-ice-950">NT$ 13,655 <span class="text-xs font-normal text-slate-500">/ 人</span></p>
                     <div class="mt-2 space-y-1 text-xs text-slate-500">
                         <p>
-                            2/14–2/18：<a href="https://sapporo.hotelkeihan.co.jp/zh-hant/" target="_blank" rel="noopener noreferrer" class="font-medium text-ice-600 hover:text-ice-800 underline decoration-ice-300 underline-offset-2">札幌京阪飯店</a>（標準三人房・4 晚）
+                            2/14–2/18：<a href="https://sapporo.hotelkeihan.co.jp/zh-hant/" target="_blank" rel="noopener noreferrer" class="font-medium text-ice-600 hover:text-ice-800 underline decoration-ice-300 underline-offset-2">札幌京阪飯店</a>（標準三人房・4 晚）<a href="https://www.google.com/maps/search/?api=1&query=Hotel+Keihan+Sapporo" target="_blank" rel="noopener noreferrer" title="在 Google Maps 開啟" class="inline-flex items-center text-ice-500 hover:text-ice-700 ml-1">📍地圖</a>
                         </p>
-                        <p>2/19–2/23：Y's Sapporo（三人房・4 晚）</p>
+                        <p>
+                            2/19–2/23：<a href="https://www.google.com/maps/search/?api=1&query=Y%27s+Sapporo+Hokkaido" target="_blank" rel="noopener noreferrer" title="在 Google Maps 開啟" class="font-medium text-ice-600 hover:text-ice-800 underline decoration-ice-300 underline-offset-2">Y's Sapporo 📍</a>（三人房・4 晚）
+                        </p>
                     </div>
                 </div>
             </div>
@@ -533,6 +535,71 @@
             dayTabsContainer.appendChild(btn);
         });
 
+        // Google Maps Links for All Locations
+        const placeMapQueries = {
+            "JR 札幌站北口團體巴士乘車處": "JR札幌駅北口 団体バス乗降場",
+            "JR 札幌站北口": "JR札幌駅北口",
+            "JR 札幌站": "JR札幌駅 Sapporo Station",
+            "札幌站": "JR札幌駅 Sapporo Station",
+            "JR 錢函站": "JR銭函駅 Zenibako Station",
+            "JR 小樽站": "JR小樽駅 Otaru Station",
+            "南小樽": "JR南小樽駅 Minami-Otaru Station",
+            "大通站": "大通駅 Odori Station Sapporo",
+            "円山公園站": "円山公園駅 Maruyama-Koen Station Sapporo",
+            "宮之澤": "宮の沢駅 Miyanosawa Station Sapporo",
+            "桃園機場 TPE 第 2 航廈": "桃園國際機場第二航廈",
+            "桃園機場": "桃園國際機場第二航廈",
+            "新千歲機場": "新千歲機場 New Chitose Airport",
+            "札幌京阪飯店 Hotel Keihan Sapporo": "Hotel Keihan Sapporo 札幌京阪飯店",
+            "札幌京阪飯店": "Hotel Keihan Sapporo 札幌京阪飯店",
+            "Y's Sapporo": "Y's Sapporo Hokkaido",
+            "層雲峽大雪飯店": "ホテル大雪 ONSEN & CANYON RESORT Sounkyo",
+            "層雲閣溫泉飯店": "層雲閣 MOUNTAIN RESORT 1923",
+            "Snow Cruise Onze": "Snow Cruise Onze 小樽春香山滑雪場",
+            "UPAS 之森": "UPAS之森 北海道 旭川",
+            "旭山動物園": "旭山動物園 Asahiyama Zoo",
+            "層雲峽溫泉冰瀑祭": "層雲峽溫泉冰瀑祭 Sounkyo Ice Waterfall Festival",
+            "層雲峽銀河流星瀑布": "銀河・流星の滝 Ginga and Ryusei Waterfalls Sounkyo",
+            "紋別破冰船 GARINKO III 號 IMERU": "ガリンコ号 海洋交流館 紋別",
+            "旭川男山酒造": "男山酒造り資料館 Otokoyama Sake Brewing Museum Asahikawa",
+            "大雪山旭岳纜車": "大雪山旭岳ロープウェイ Asahidake Ropeway",
+            "鄂霍次克流冰科學中心 GIZA": "北海道立オホーツク流氷科学センター GIZA",
+            "鄂霍次克冰海展望塔": "オホーツクタワー Okhotsk Tower Monbetsu",
+            "北菓樓": "北菓樓 小樽本館",
+            "六花亭": "六花亭 小樽運河店",
+            "柳月": "柳月 オタルクラブ 小樽堺町",
+            "哨子館": "北一硝子 三号館 小樽",
+            "銀之鐘": "銀の鐘1号館 小樽",
+            "天狗山夜景": "小樽天狗山ロープウェイ Otaru Tenguyama Ropeway",
+            "北海道神宮": "北海道神宮 Hokkaido Jingu",
+            "根室花丸": "回転寿司 根室花まる JRタワーステラプレイス店",
+            "北海道大學": "北海道大學 Hokkaido University Sapporo",
+            "藻岩山夜景": "札幌もいわ山ロープウェイ Mt. Moiwa Ropeway",
+            "白色戀人公園": "白色戀人公園 Shiroi Koibito Park Sapporo",
+            "地下步行街": "札幌駅前通地下歩行空間 チ・カ・ホ",
+            "諏訪神社": "札幌諏訪神社 Sapporo Suwa Shrine",
+            "札幌電視塔": "さっぽろテレビ塔 Sapporo TV Tower",
+            "狸小路商店街": "狸小路商店街 Tanukikoji Shopping Street Sapporo"
+        };
+
+        const placeMapRegex = new RegExp(
+            Object.keys(placeMapQueries)
+                .sort((a, b) => b.length - a.length)
+                .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+                .join('|'),
+            'g'
+        );
+
+        const mapPinSvg = `<svg class="inline-block w-3.5 h-3.5 text-ice-500 ml-0.5 -mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
+
+        function linkifyPlaces(text) {
+            if (!text) return '';
+            return text.replace(placeMapRegex, match => {
+                const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeMapQueries[match])}`;
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="在 Google Maps 開啟「${match}」" class="text-ice-700 hover:text-ice-900 underline decoration-ice-300/80 hover:decoration-ice-600 underline-offset-2 transition-colors">${match}${mapPinSvg}</a>`;
+            });
+        }
+
         function renderItinerary(selectedDay) {
             const container = document.getElementById('itinerary-container');
             container.innerHTML = '';
@@ -551,7 +618,7 @@
                         <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-ice-500 shadow-sm"></span>
                         <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
                             <span class="text-xs sm:text-sm font-bold text-ice-700 bg-ice-50 px-2.5 py-0.5 rounded-md w-fit shrink-0">${ev.time}</span>
-                            <span class="text-slate-700 text-sm sm:text-base leading-relaxed">${ev.text}</span>
+                            <span class="text-slate-700 text-sm sm:text-base leading-relaxed">${linkifyPlaces(ev.text)}</span>
                         </div>
                     </div>
                 `).join('');
@@ -561,7 +628,7 @@
                         <svg class="w-4 h-4 text-ice-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        <span>${dayItem.note}</span>
+                        <span>${linkifyPlaces(dayItem.note)}</span>
                     </div>
                 ` : '';
 
@@ -587,7 +654,7 @@
                             <svg class="w-4 h-4 text-ice-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                             </svg>
-                            <span>住宿：${dayItem.hotel}</span>
+                            <span>住宿：${linkifyPlaces(dayItem.hotel)}</span>
                         </div>
                     </div>
                     <h3 class="text-lg sm:text-xl font-bold text-ice-950 mb-5">${dayItem.title}</h3>

@@ -241,8 +241,8 @@
             <p class="text-slate-500 text-xs sm:text-base mt-1.5 sm:mt-2">點擊或左右滑動下方日期標籤快速切換單日行程</p>
         </div>
 
-        <!-- Day Filter Tabs (Sticky on mobile for effortless switching) -->
-        <div class="sticky top-14 sm:static z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-2.5 sm:py-0 mb-5 sm:mb-6 bg-ice-50/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-y sm:border-y-0 border-ice-200/70">
+        <!-- Day Filter Tabs (Sticky & Scroll-Spy across all screen sizes) -->
+        <div class="sticky top-14 sm:top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-3 py-2.5 sm:py-3 mb-5 sm:mb-6 bg-ice-50/95 sm:bg-white/85 backdrop-blur-md border-y sm:border border-ice-200/70 sm:rounded-2xl sm:shadow-sm">
             <div id="day-tabs-scroll" class="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap no-scrollbar justify-start sm:justify-center">
                 <button onclick="filterDays('all')" id="tab-all" class="day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md">
                     全部 10 天
@@ -636,6 +636,7 @@
 
             list.forEach((dayItem, idx) => {
                 const card = document.createElement('div');
+                card.dataset.day = String(dayItem.day);
                 card.className = "glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm hover:shadow-md transition-shadow animate-fade-up";
                 card.style.animationDelay = `${Math.min(idx * 40, 200)}ms`;
 
@@ -694,20 +695,44 @@
             });
         }
 
-        function filterDays(selected) {
+        let currentSelectedDay = 'all';
+        let currentSpyKey = 'all';
+
+        const tabInactiveClass = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 border border-ice-200 hover:bg-ice-50";
+        const tabActiveClass = "day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md";
+        const tabAllSoftClass = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-50 text-ice-700 border border-ice-300 hover:bg-ice-100";
+
+        function centerTabInStrip(btn) {
+            const strip = document.getElementById('day-tabs-scroll');
+            if (!strip || !btn || strip.scrollWidth <= strip.clientWidth) return;
+            const targetLeft = btn.offsetLeft - (strip.clientWidth / 2) + (btn.offsetWidth / 2);
+            strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+
+        function setHighlightedTab(activeKey, isAllMode) {
             document.querySelectorAll('.day-tab').forEach(btn => {
-                btn.className = "day-tab shrink-0 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 border border-ice-200 hover:bg-ice-50";
+                btn.className = tabInactiveClass;
             });
 
-            const activeBtn = selected === 'all'
-                ? document.getElementById('tab-all')
-                : document.getElementById(`tab-day-${selected}`);
-            
-            if (activeBtn) {
-                activeBtn.className = "day-tab shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-ice-600 text-white shadow-md";
-                activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            if (isAllMode && activeKey !== 'all') {
+                const allBtn = document.getElementById('tab-all');
+                if (allBtn) allBtn.className = tabAllSoftClass;
             }
 
+            const activeBtn = activeKey === 'all'
+                ? document.getElementById('tab-all')
+                : document.getElementById(`tab-day-${activeKey}`);
+
+            if (activeBtn) {
+                activeBtn.className = tabActiveClass;
+                centerTabInStrip(activeBtn);
+            }
+        }
+
+        function filterDays(selected) {
+            currentSelectedDay = selected;
+            currentSpyKey = selected;
+            setHighlightedTab(selected, selected === 'all');
             renderItinerary(selected);
 
             const itineraryEl = document.getElementById('itinerary');
@@ -715,6 +740,39 @@
                 window.scrollTo({ top: itineraryEl.offsetTop - 64, behavior: 'smooth' });
             }
         }
+
+        // Scroll-Spy: follow current visible day when viewing all 10 days
+        let scrollSpyTicking = false;
+        function updateScrollSpy() {
+            scrollSpyTicking = false;
+            if (currentSelectedDay !== 'all') return;
+
+            const cards = document.querySelectorAll('#itinerary-container > [data-day]');
+            if (!cards.length) return;
+
+            const threshold = 190;
+            let visibleDay = 'all';
+            for (const card of cards) {
+                const rect = card.getBoundingClientRect();
+                if (rect.top <= threshold) {
+                    visibleDay = card.dataset.day;
+                } else {
+                    break;
+                }
+            }
+
+            if (visibleDay !== currentSpyKey) {
+                currentSpyKey = visibleDay;
+                setHighlightedTab(visibleDay, true);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!scrollSpyTicking && currentSelectedDay === 'all') {
+                scrollSpyTicking = true;
+                requestAnimationFrame(updateScrollSpy);
+            }
+        }, { passive: true });
 
         // Initial render
         renderItinerary('all');
